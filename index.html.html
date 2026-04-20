@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly Price Report — Fatima Fertilizer South Zone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green:    #1a5c35;
+  --green-md: #2e7d52;
+  --green-lt: #e8f5ee;
+  --green-xl: #f0faf4;
+  --gold:     #c8961a;
+  --gold-lt:  #fdf6e3;
+  --dap:      #f57f17;
+  --dap-lt:   #fff8e1;
+  --np:       #ad1457;
+  --np-lt:    #fce4ec;
+  --urea:     #2e7d32;
+  --urea-lt:  #e8f5e9;
+  --can:      #bf360c;
+  --can-lt:   #fbe9e7;
+  --red:      #c62828;
+  --red-lt:   #ffebee;
+  --border:   #e0e0e0;
+  --text:     #1a1a1a;
+  --muted:    #666;
+  --surface:  #f7f9f7;
+  --white:    #ffffff;
+  --radius:   10px;
+  --shadow:   0 1px 3px rgba(0,0,0,.08), 0 4px 16px rgba(0,0,0,.04);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── Progress bar ── */
+.progress-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.progress-track {
+  flex: 1;
+  height: 4px;
+  background: #e0e0e0;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--green), var(--gold));
+  border-radius: 2px;
+  transition: width .4s ease;
+  width: 0%;
+}
+.progress-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ── Layout ── */
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 16px 60px;
+}
+
+/* ── Header ── */
+.form-header {
+  background: var(--green);
+  border-radius: 0 0 16px 16px;
+  padding: 32px 28px 28px;
+  color: #fff;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+}
+.form-header::before {
+  content: '';
+  position: absolute;
+  top: -30px; right: -30px;
+  width: 160px; height: 160px;
+  background: rgba(255,255,255,.04);
+  border-radius: 50%;
+}
+.form-header::after {
+  content: '';
+  position: absolute;
+  bottom: -20px; left: 40px;
+  width: 100px; height: 100px;
+  background: rgba(200,150,26,.12);
+  border-radius: 50%;
+}
+.header-badge {
+  display: inline-block;
+  background: rgba(200,150,26,.25);
+  color: #fce5a0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+}
+.form-header h1 {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+.form-header p {
+  font-size: 13px;
+  opacity: .8;
+  max-width: 540px;
+}
+.header-meta {
+  display: flex;
+  gap: 16px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+.meta-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,.12);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* ── Cards ── */
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+.card-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--green);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--green-lt);
+}
+.card-title .icon {
+  width: 26px; height: 26px;
+  background: var(--green-lt);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+}
+.step-badge {
+  font-size: 10px;
+  font-weight: 700;
+  background: var(--green);
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 20px;
+  margin-left: auto;
+}
+
+/* ── Fields ── */
+.field { margin-bottom: 16px; }
+.field:last-child { margin-bottom: 0; }
+
+label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+label .req { color: var(--red); margin-left: 2px; }
+label .hint-lbl {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 11px;
+  margin-left: 6px;
+}
+
+input[type=text], input[type=email], input[type=number], input[type=date],
+select, textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: var(--text);
+  background: #fff;
+  transition: border-color .2s, box-shadow .2s;
+  outline: none;
+  -webkit-appearance: none;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(26,92,53,.1);
+}
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23666' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+  cursor: pointer;
+}
+textarea { resize: vertical; min-height: 80px; }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+
+/* ── Info box ── */
+.info-box {
+  background: var(--green-xl);
+  border: 1px solid rgba(26,92,53,.15);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 12px;
+  color: var(--green);
+  margin-bottom: 16px;
+  display: flex;
+  gap: 8px;
+}
+
+/* ── Product tables ── */
+.cat-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.cat-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+  letter-spacing: .3px;
+}
+.cat-pill.dap  { background: var(--dap-lt);  color: var(--dap);  }
+.cat-pill.np   { background: var(--np-lt);   color: var(--np);   }
+.cat-pill.urea { background: var(--urea-lt); color: var(--urea); }
+.cat-pill.can  { background: var(--can-lt);  color: var(--can);  }
+
+.prod-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+.prod-table thead th {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--muted);
+  text-align: center;
+  padding: 0 4px 8px;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+}
+.prod-table thead th:first-child { text-align: left; min-width: 140px; }
+.prod-table tbody tr { border-top: 1px solid #f0f0f0; }
+.prod-table tbody tr:first-child { border-top: none; }
+.prod-table td {
+  padding: 7px 4px;
+  vertical-align: middle;
+}
+.prod-table td:first-child {
+  font-size: 12.5px;
+  font-weight: 500;
+  padding-right: 8px;
+}
+.prod-table td input, .prod-table td select {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  text-align: right;
+  padding: 6px 8px;
+}
+.prod-table td select {
+  text-align: left;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  padding: 6px 28px 6px 8px;
+  background-position: right 8px center;
+}
+.comp-row td:first-child { color: var(--muted); font-style: italic; }
+
+/* ── Allowance grid ── */
+.allow-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.allow-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fdfdfd;
+}
+.allow-item label {
+  flex: 1;
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+.allow-item input {
+  width: 88px;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  text-align: right;
+  padding: 5px 8px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+/* ── Submit ── */
+.submit-area {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+.submit-btn {
+  width: 100%;
+  padding: 14px 24px;
+  background: var(--green);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: .2px;
+  transition: background .2s, transform .1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.submit-btn:hover  { background: var(--green-md); }
+.submit-btn:active { transform: scale(.99); }
+.submit-btn:disabled { background: #9e9e9e; cursor: not-allowed; }
+
+/* ── Success screen ── */
+.success-screen {
+  display: none;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 48px 32px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  margin-top: 20px;
+}
+.success-icon {
+  width: 72px; height: 72px;
+  background: var(--green-lt);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px;
+  font-size: 32px;
+}
+.success-screen h2 { font-size: 22px; font-weight: 600; margin-bottom: 8px; }
+.success-screen p  { color: var(--muted); font-size: 14px; line-height: 1.6; max-width: 360px; margin: 0 auto 20px; }
+.success-meta {
+  background: var(--green-xl);
+  border-radius: 8px;
+  padding: 14px 20px;
+  font-size: 12.5px;
+  color: var(--green);
+  max-width: 400px;
+  margin: 0 auto 20px;
+  text-align: left;
+}
+.new-submission-btn {
+  padding: 10px 24px;
+  background: transparent;
+  border: 1.5px solid var(--green);
+  border-radius: 8px;
+  color: var(--green);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.new-submission-btn:hover { background: var(--green-lt); }
+
+/* ── Sending overlay ── */
+.sending-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.35);
+  z-index: 999;
+  align-items: center;
+  justify-content: center;
+}
+.sending-box {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 36px 40px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,.2);
+}
+.spinner {
+  width: 40px; height: 40px;
+  border: 3px solid var(--green-lt);
+  border-top-color: var(--green);
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+  margin: 0 auto 16px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Error message ── */
+.error-msg {
+  background: var(--red-lt);
+  border: 1px solid rgba(198,40,40,.2);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 12.5px;
+  color: var(--red);
+  margin-top: 12px;
+  display: none;
+}
+
+/* ── Responsive ── */
+@media (max-width: 560px) {
+  .grid2, .grid3 { grid-template-columns: 1fr; }
+  .allow-grid { grid-template-columns: 1fr; }
+  .form-header { padding: 24px 18px; }
+  .card { padding: 16px; }
+  .prod-table thead { display: none; }
+  .prod-table tbody tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 10px 0;
+    border-top: 1px solid #eee;
+  }
+  .prod-table td:first-child { grid-column: 1/-1; font-size: 13px; padding: 0; }
+  .prod-table td { padding: 0; }
+  .prod-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 3px;
+    text-transform: uppercase;
+  }
+  .prod-table td input, .prod-table td select { text-align: left; }
+}
+</style>
+</head>
+<body>
+
+<!-- Sending overlay -->
+<div class="sending-overlay" id="sendingOverlay">
+  <div class="sending-box">
+    <div class="spinner"></div>
+    <div style="font-size:15px;font-weight:600;margin-bottom:4px">Submitting your report...</div>
+    <div style="font-size:12px;color:var(--muted)">Please wait, do not close this tab</div>
+  </div>
+</div>
+
+<!-- Progress -->
+<div class="progress-bar">
+  <span class="progress-label" id="progressLabel">Section 1 of 6</span>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <span class="progress-label" id="progressPct">0%</span>
+</div>
+
+<div class="container">
+
+  <!-- Header -->
+  <div class="form-header">
+    <div class="header-badge">Fatima Fertilizer — South Zone</div>
+    <h1>Weekly Price Parity Report</h1>
+    <p>Enter prices in PKR per 50 kg bag. Takes about 4–5 minutes. Your data goes directly to the ZSC.</p>
+    <div class="header-meta">
+      <div class="meta-chip">&#128197; Weekly </div>
+      <div class="meta-chip">&#128205; 21 Districts</div>
+      <div class="meta-chip">&#8986; ~5 min</div>
+    </div>
+  </div>
+
+  <!-- ═══ SECTION 1 — Identity ═══ -->
+  <div class="card" id="sec1">
+    <div class="card-title">
+      <div class="icon">&#128100;</div>
+      DSM Identity &amp; District
+      <span class="step-badge">Step 1</span>
+    </div>
+    <div class="grid2">
+      <div class="field">
+        <label>DSM Full Name <span class="req">*</span></label>
+        <input type="text" id="dsmName" placeholder="Muhammad Ali Khan" required>
+      </div>
+      <div class="field">
+        <label>Employee / SAP Code <span class="hint-lbl">optional</span></label>
+        <input type="text" id="empCode" placeholder="FFL-2341">
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="field">
+        <label>Region <span class="req">*</span></label>
+        <select id="region" onchange="updateDistricts()" required>
+          <option value="">— Select Region —</option>
+          <option>Rahim Yar Khan</option>
+          <option>Hyderabad</option>
+          <option>Sukkur</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>District (SD) <span class="req">*</span></label>
+        <select id="district" required>
+          <option value="">— Select Region first —</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid3">
+      <div class="field">
+        <label>Collection Date <span class="req">*</span></label>
+        <input type="date" id="collDate" required>
+      </div>
+      <div class="field">
+        <label>Dealers Surveyed <span class="req">*</span></label>
+        <select id="dealerCount" required>
+          <option value="">— Select —</option>
+          <option>1</option><option>2</option><option>3</option>
+          <option>4</option><option>5</option><option>6+</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Market / Tehsil <span class="req">*</span></label>
+        <input type="text" id="market" placeholder="e.g. Khanpur City" required>
+      </div>
+    </div>
+    <div class="field">
+      <label>DSM Mobile Number <span class="hint-lbl"></span></label>
+      <input type="text" id="mobile" placeholder="03xx-xxxxxxx">
+    </div>
+  </div>
+
+  <!-- ═══ SECTION 2 — DAP ═══ -->
+  <div class="card" id="sec2">
+    <div class="card-title">
+      <div class="icon">&#127807;</div>
+      DAP Pricing — Phosphatic Fertilizers
+      <span class="step-badge">Step 2</span>
+    </div>
+    <div class="info-box">
+      &#8505;&#65039; DTP = Dealer Transfer Price (invoice). Disc/Slab = any upfront discount. Trade Rate = price dealers sell in the market.</div>
+    <div class="cat-header"><span class="cat-pill dap">DAP</span></div>
+    <div style="overflow-x:auto">
+    <table class="prod-table">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>DTP<br>(PKR/bag)</th>
+          <th>Disc / Slab<br>(PKR/bag)</th>
+          <th>Trade Rate<br>(PKR/bag)</th>
+          <th>In Market?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Product">SS DAP <small style="color:var(--green);font-size:10px"></small></td>
+          <td data-label="DTP (PKR/bag)"><input type="number" id="ss_dap_dtp" placeholder="14,591" min="0"></td>
+          <td data-label="Disc/Slab"><input type="number" id="ss_dap_disc" placeholder="0" min="0"></td>
+          <td data-label="Trade Rate"><input type="number" id="ss_dap_tr" placeholder="14,300" min="0"></td>
+          <td data-label="In Market?"><select id="ss_dap_avail"><option value="Yes">Yes</option><option value="No">No</option><option value="OOS">Out of Stock</option></select></td>
+        </tr>
+        <tr>
+          <td data-label="Product">Sona DAP <small style="color:var(--green);font-size:10px"></small></td>
+          <td data-label="DTP (PKR/bag)"><input type="number" id="sona_dap_dtp" placeholder="14,589" min="0"></td>
+          <td data-label="Disc/Slab"><input type="number" id="sona_dap_disc" placeholder="0" min="0"></td>
+          <td data-label="Trade Rate"><input type="number" id="sona_dap_tr" placeholder="14,500" min="0"></td>
+          <td data-label="In Market?"><select id="sona_dap_avail"><option value="Yes">Yes</option><option value="No">No</option><option value="OOS">Out of Stock</option></select></td>
+        </tr>
+        <tr>
+          <td data-label="Product">Sona IMP DAP <small style="color:var(--green);font-size:10px"></small></td>
+          <td data-label="DTP (PKR/bag)"><input type="number" id="imp_dap_dtp" placeholder="14,538" min="0"></td>
+          <td data-label="Disc/Slab"><input type="number" id="imp_dap_disc" placeholder="0" min="0"></td>
+          <td data-label="Trade Rate"><input type="number" id="imp_dap_tr" placeholder="14,450" min="0"></td>
+          <td data-label="In Market?"><select id="imp_dap_avail"><option value="Yes">Yes</option><option value="No">No</option><option value="OOS">Out of Stock</option></select></td>
+        </tr>
+        <tr class="comp-row">
+          <td data-label="Product">Engro DAP <small style="color:var(--muted);font-size:10px"></small></td>
+          <td data-label="DTP (PKR/bag)"><input type="number" id="eng_dap_dtp" placeholder="14,542" min="0"></td>
+          <td data-label="Disc/Slab"><input type="number" id="eng_dap_disc" placeholder="0" min="0"></td>
+          <td data-label="Trade Rate"><input type="number" id="eng_dap_tr" placeholder="14,350" min="0"></td>
+          <td data-label="In Market?"><select id="eng_dap_avail"><option value="Yes">Yes</option><option value="No">No</option><option value="OOS">Out of Stock</option></select></td>
+        </tr>
+        <tr class="comp-row">
+          <td data-label="Product">FFC DAP <small style="color:var(--muted);font-size:10px"></small></td>
+          <td data-label="DTP (PKR/bag)"><input type="number" id="ffc_dap_dtp" placeholder="14,538" min="0"></td>
+          <td data-label="Disc/Slab"><input type="number" id="ffc_dap_disc" placeholder="0" min="0"></td>
+          <td data-label="Trade Rate"><input type="number" id="ffc_dap_tr" placeholder="14,450" min="0"></td>
+          <td data-label="In Market?"><select id="ffc_dap_avail"><option value="Yes">Yes</option><option value="No">No</option><option value="OOS">Out of Stock</option></select></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- ═══ SECTION 3 — NP ═══ -->
+  <div class="card" id="sec3">
+    <div class="card-title">
+      <div class="icon">&#127808;</div>
+      NP Pricing
+      <span class="step-badge">Step 3</span>
+    </div>
+    <div class="cat-header"><span class="cat-pill np">NP — Complex Fertilizer</span></div>
+    <div style="overflow-x:auto">
+    <table class="prod-table">
+      <thead>
+        <tr><th>Product</th><th>DTP<br>(PKR/bag)</th><th>Disc / Slab<br>(PKR/bag)</th><th>Trade Rate<br>(PKR/bag)</th><th>In Market?</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Product">Sarsabz NP <small style="color:var(--green);font-size:10px"></small></td>
+          <td data-label="DTP (PKR/bag)"><input type="number" id="np_dtp" placeholder="9,461" min="0"></td>
+          <td data-label="Disc/Slab"><input type="number" id="np_disc" placeholder="100" min="0"></td>
+          <td data-label="Trade Rate"><input type="number" id="np_tr" placeholder="8,900" min="0"></td>
+          <td data-label="In Market?"><select id="np_avail"><option value="Yes">Yes</option><option value="No">No</option><option value="OOS">Out of Stock</option></select></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- ═══ SECTION 4 — UREA ═══ -->
+  <div class="card" id="sec4">
+    <div class="card-title">
+      <div class="icon">&#128200;</div>
+      Urea Pricing — Nitrogenous Fertilizers
+      <span class="step-badge">Step 4</span>
+    </div>
+    <div class="cat-header"><span class="cat-pill urea">Urea — Nitrogen (46%N)</span></div>
+    <div style="overflow-x:auto">
+    <table class="prod-table">
+      <thead>
+        <tr><th>Product</th><th>DTP<br>(PKR/bag)</th><th>Disc / Slab<br>(PKR/bag)</th><th>Trade Rate<br>(PKR/bag)</th><th>In Market?</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Product">Sona Urea CC <small style="color:var(--green);font-size:10px"></small></td>
+          <td data-label="DTP (PKR/bag)"><input type="number" id="urea_cc_dtp" placeholder="4,286" min="0"></td>
+          <td data-label="Disc/Slab"><input type="number" id="urea_cc_disc" placeholder="0" min="0"></td>
+          <td data-label="Trade Rate"><input type="number" id="urea_cc_tr" placeholder="4,370" min="0"></td>
+          <td data-label="In Market?"><select id="urea_cc_avail"><option value="Yes">Yes</option><option value="No">No</option><option value="OOS">Out of Stock</option></select></td>
+        </tr>
+        <tr>
+          <td data-label="Product">Sona Urea OC <small style="color:var(--green);font-size:10px"></small></td>
+          <td data-label="DTP (PKR/bag)"><input type="number" id="urea_oc_dtp" placeholder="4,246" min="0"></td>
+          <td data-label="Disc/Slab"><input type="number" id="urea_oc_disc" placeholder="0" min="0"></td>
+          <td data-label="Trade Rate"><input type="number" id="urea_oc_tr" placeholder="4,340" min="0"></td>
+          <td data-label="In Market?"><select id="urea_oc_avail"><option value="Yes">Yes</option><option value="No">No</option><option value="OOS">Out of Stock</option></select></td>
+        </tr>
+        <tr>
+          <td data-label="Product">Sona Urea G <small style="color:var(--green);font-size:10px"></small></td>
+          <td data-label="DTP (PKR/bag)"><input type="number" id="urea_g_dtp" placeholder="4,350" min="0"></td>
+          <td data-label="Disc/Slab"><input type="number" id="urea_g_disc" placeholder="0" min="0"></td>
+          <td data-label="Trade Rate"><input type="number" id="urea_g_tr" placeholder="4,420" min="0"></td>
+          <td data-label="In Market?"><select id="urea_g_avail"><option value="Yes">Yes</option><option value="No">No</option><option value="OOS">Out of Stock</option></select></td>
+        </tr>
+        <tr class="comp-row">
+          <td data-label="Product">Engro Urea <small style="color:var(--muted);font-size:10px">(Competitor)</small></td>
+          <td data-label="DTP (PKR/bag)"><input type="number" id="eng_urea_dtp" placeholder="4,436" min="0"></td>
+          <td data-label="Disc/Slab"><input type="number" id="eng_urea_disc" placeholder="0" min="0"></td>
+          <td data-label="Trade Rate"><input type="number" id="eng_urea_tr" placeholder="4,350" min="0"></td>
+          <td data-label="In Market?"><select id="eng_urea_avail"><option value="Yes">Yes</option><option value="No">No</option><option value="OOS">Out of Stock</option></select></td>
+        </tr>
+        <tr class="comp-row">
+          <td data-label="Product">SS Urea FFL <small style="color:var(--green);font-size:10px"></small></td>
+          <td data-label="DTP (PKR/bag)"><input type="number" id="ss_urea_dtp" placeholder="4,286" min="0"></td>
+          <td data-label="Disc/Slab"><input type="number" id="ss_urea_disc" placeholder="0" min="0"></td>
+          <td data-label="Trade Rate"><input type="number" id="ss_urea_tr" placeholder="4,325" min="0"></td>
+          <td data-label="In Market?"><select id="ss_urea_avail"><option value="Yes">Yes</option><option value="No">No</option><option value="OOS">Out of Stock</option></select></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- ═══ SECTION 5 — CAN ═══ -->
+  <div class="card" id="sec5">
+    <div class="card-title">
+      <div class="icon">&#127806;</div>
+      CAN Pricing — Calcium Ammonium Nitrate
+      <span class="step-badge">Step 5</span>
+    </div>
+    <div class="cat-header"><span class="cat-pill can">CAN — Nitrogen (26%N)</span></div>
+    <div style="overflow-x:auto">
+    <table class="prod-table">
+      <thead>
+        <tr><th>Product</th><th>DTP<br>(PKR/bag)</th><th>Disc / Slab<br>(PKR/bag)</th><th>Trade Rate<br>(PKR/bag)</th><th>In Market?</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Product">CAN-F <small style="color:var(--green);font-size:10px">(Fatima)</small></td>
+          <td data-label="DTP (PKR/bag)"><input type="number" id="can_f_dtp" placeholder="3,720" min="0"></td>
+          <td data-label="Disc/Slab"><input type="number" id="can_f_disc" placeholder="80" min="0"></td>
+          <td data-label="Trade Rate"><input type="number" id="can_f_tr" placeholder="3,590" min="0"></td>
+          <td data-label="In Market?"><select id="can_f_avail"><option value="Yes">Yes</option><option value="No">No</option><option value="OOS">Out of Stock</option></select></td>
+        </tr>
+        <tr>
+          <td data-label="Product">CAN-C <small style="color:var(--green);font-size:10px">(Fatima)</small></td>
+          <td data-label="DTP (PKR/bag)"><input type="number" id="can_c_dtp" placeholder="3,720" min="0"></td>
+          <td data-label="Disc/Slab"><input type="number" id="can_c_disc" placeholder="305" min="0"></td>
+          <td data-label="Trade Rate"><input type="number" id="can_c_tr" placeholder="3,475" min="0"></td>
+          <td data-label="In Market?"><select id="can_c_avail"><option value="Yes">Yes</option><option value="No">No</option><option value="OOS">Out of Stock</option></select></td>
+        </tr>
+        <tr>
+          <td data-label="Product">CAN-G <small style="color:var(--green);font-size:10px">(Fatima)</small></td>
+          <td data-label="DTP (PKR/bag)"><input type="number" id="can_g_dtp" placeholder="4,030" min="0"></td>
+          <td data-label="Disc/Slab"><input type="number" id="can_g_disc" placeholder="80" min="0"></td>
+          <td data-label="Trade Rate"><input type="number" id="can_g_tr" placeholder="3,990" min="0"></td>
+          <td data-label="In Market?"><select id="can_g_avail"><option value="Yes">Yes</option><option value="No">No</option><option value="OOS">Out of Stock</option></select></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- ═══ SECTION 6 — Allowances + Intel ═══ -->
+  <div class="card" id="sec6">
+    <div class="card-title">
+      <div class="icon">&#128176;</div>
+      Active Allowances &amp; Market Intelligence
+      <span class="step-badge">Step 6</span>
+    </div>
+    <div class="info-box">
+      &#8505;&#65039; Enter PKR per bag for each active allowance. Leave completely blank (not zero) if the allowance is not running this week.
+    </div>
+    <div class="allow-grid" style="margin-bottom:20px">
+      <div class="allow-item"><label>WHA/CC Order Allow.</label><input type="number" id="all_wha" placeholder="PKR/bag" min="0"></div>
+      <div class="allow-item"><label>Barick Handover</label><input type="number" id="all_barick" placeholder="PKR/bag" min="0"></div>
+      <div class="allow-item"><label>PSI (Post Sale Incentive)</label><input type="number" id="all_psi" placeholder="PKR/bag" min="0"></div>
+      <div class="allow-item"><label>Direct Allowance</label><input type="number" id="all_direct" placeholder="PKR/bag" min="0"></div>
+      <div class="allow-item"><label>Floor Lifting</label><input type="number" id="all_floor" placeholder="PKR/bag" min="0"></div>
+      <div class="allow-item"><label>DIS Scheme</label><input type="number" id="all_dis" placeholder="PKR/bag" min="0"></div>
+      <div class="allow-item"><label>Cash Allowance</label><input type="number" id="all_cash" placeholder="PKR/bag" min="0"></div>
+      <div class="allow-item"><label>DCF Waiver</label><input type="number" id="all_dcf" placeholder="PKR/bag" min="0"></div>
+      <div class="allow-item"><label>BG Waiver</label><input type="number" id="all_bg" placeholder="PKR/bag" min="0"></div>
+      <div class="allow-item"><label>WH Diversion 50km</label><input type="number" id="all_wh" placeholder="PKR/bag" min="0"></div>
+      <div class="allow-item"><label>DMA (BG/DCF Equiv.)</label><input type="number" id="all_dma" placeholder="PKR/bag" min="0"></div>
+      <div class="allow-item"><label>Other Allowance</label><input type="number" id="all_other" placeholder="PKR/bag" min="0"></div>
+    </div>
+
+    <div class="field">
+      <label>Competitor scheme observed this week?</label>
+      <select id="compScheme">
+        <option value="None">No new scheme observed</option>
+        <option value="Engro">Engro running a new scheme</option>
+        <option value="Fauji">Fauji (FFC) running a new scheme</option>
+        <option value="Both">Both Engro and Fauji running schemes</option>
+        <option value="Other">Other (explain in remarks)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Dealer sentiment this week</label>
+      <select id="sentiment">
+        <option value="Positive">Positive — satisfied with Fatima pricing</option>
+        <option value="Neutral">Neutral — no strong complaints</option>
+        <option value="Concerned">Concerned — competitor is cheaper</option>
+        <option value="Negative">Negative — actively pushing competitor product</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Current season / crop activity</label>
+      <select id="season">
+        <option value="Kharif Sowing">Kharif sowing — DAP/NP demand high</option>
+        <option value="Kharif Standing">Kharif standing crop — Urea/CAN demand high</option>
+        <option value="Rabi Sowing">Rabi sowing — DAP/NP demand high</option>
+        <option value="Rabi Standing">Rabi standing crop — Urea/CAN demand high</option>
+        <option value="Inter-season">Inter-season / low demand period</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Remarks &amp; key observations <span class="hint-lbl">competitor activity, stock issues, farmer feedback, etc.</span></label>
+      <textarea id="remarks" placeholder="e.g. Engro offering PKR 100/bag discount on DAP in Khanpur this week. Dealer XYZ is pushing Engro. Recommend matching allowance for this district to protect share."></textarea>
+    </div>
+  </div>
+
+  <!-- Submit -->
+  <div class="submit-area">
+    <p style="font-size:12px;color:var(--muted);margin-bottom:16px;line-height:1.6">
+      By submitting you confirm that all prices are based on actual dealer and market observation this week, not estimates. Data is used exclusively for internal Fatima Fertilizer South Zone analysis.
+    </p>
+    <button class="submit-btn" id="submitBtn" onclick="submitForm()">
+      &#9989; Submit Weekly Price Report
+    </button>
+    <div class="error-msg" id="errorMsg"></div>
+  </div>
+
+  <!-- Success screen -->
+  <div class="success-screen" id="successScreen">
+    <div class="success-icon">&#9989;</div>
+    <h2>Report submitted!</h2>
+    <p>Your weekly price report has been received and logged. The Zonal Sales Coordinator will review it for the Monday dashboard update.</p>
+    <div class="success-meta" id="successMeta"></div>
+    <button class="new-submission-btn" onclick="resetForm()">Submit another report</button>
+  </div>
+
+</div>
+
+<script>
+/* ── CONFIGURATION — UPDATE THIS URL after deploying Apps Script ── */
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxoFYzMwYmQyfaCNxxAHJRlFsCFjtfig_7y1m6GT7sV3BC5IFtmMCR618FWfCdVD8nKEg/exec";
+
+/* ── District data ── */
+const DISTRICTS = {
+  "Rahim Yar Khan": ["Ahmed Pur East (SD)","Dharki (SD)","Khanpur (SD)","Rahim Yar Khan (SD)","Sadiqabad (SD)"],
+  "Hyderabad": ["Badin (SD)","Digri (SD)","Hyderabad (SD)","Mirpur Khas (SD)","Nawabshah (SD)","Sanghar (SD)","Tando Allah Yar (SD)","Thatta (SD)"],
+  "Sukkur": ["Dadu (SD)","Jacobabad (SD)","Khairpur Mirs (SD)","Khuzdar (SD)","Larkana (SD)","Noshero Feroz (SD)","Quetta (SD)","Sukkur (SD)"]
+};
+
+function updateDistricts() {
+  const reg = document.getElementById('region').value;
+  const sel = document.getElementById('district');
+  const opts = DISTRICTS[reg] || [];
+  sel.innerHTML = opts.length
+    ? '<option value="">— Select District —</option>' + opts.map(d=>`<option>${d}</option>`).join('')
+    : '<option value="">— Select Region first —</option>';
+}
+
+/* ── Progress tracker ── */
+const REQUIRED_IDS = ['dsmName','region','district','collDate','dealerCount','market'];
+function updateProgress() {
+  let filled = 0;
+  const allInputs = document.querySelectorAll('input,select,textarea');
+  let total = 0;
+  allInputs.forEach(el => {
+    if (el.id === 'district' || el.closest('.success-screen')) return;
+    total++;
+    if (el.value && el.value.trim() !== '' && el.value !== '— Select —' && el.value !== '— Select Region first —') filled++;
+  });
+  const pct = Math.min(Math.round(filled / total * 100), 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressPct').textContent = pct + '%';
+  const section = Math.ceil(pct / 16.7);
+  document.getElementById('progressLabel').textContent = `Section ${Math.min(section,6)} of 6`;
+}
+document.addEventListener('input', updateProgress);
+document.addEventListener('change', updateProgress);
+
+/* ── Set today's date ── */
+document.getElementById('collDate').valueAsDate = new Date();
+
+/* ── Collect all form data ── */
+function collectData() {
+  const g = id => document.getElementById(id)?.value || '';
+  return {
+    timestamp: new Date().toISOString(),
+    dsm_name: g('dsmName'), emp_code: g('empCode'),
+    region: g('region'), district: g('district'),
+    coll_date: g('collDate'), dealer_count: g('dealerCount'),
+    market: g('market'), mobile: g('mobile'),
+    // DAP
+    ss_dap_dtp: g('ss_dap_dtp'), ss_dap_disc: g('ss_dap_disc'), ss_dap_tr: g('ss_dap_tr'), ss_dap_avail: g('ss_dap_avail'),
+    sona_dap_dtp: g('sona_dap_dtp'), sona_dap_disc: g('sona_dap_disc'), sona_dap_tr: g('sona_dap_tr'), sona_dap_avail: g('sona_dap_avail'),
+    imp_dap_dtp: g('imp_dap_dtp'), imp_dap_disc: g('imp_dap_disc'), imp_dap_tr: g('imp_dap_tr'), imp_dap_avail: g('imp_dap_avail'),
+    eng_dap_dtp: g('eng_dap_dtp'), eng_dap_disc: g('eng_dap_disc'), eng_dap_tr: g('eng_dap_tr'), eng_dap_avail: g('eng_dap_avail'),
+    ffc_dap_dtp: g('ffc_dap_dtp'), ffc_dap_disc: g('ffc_dap_disc'), ffc_dap_tr: g('ffc_dap_tr'), ffc_dap_avail: g('ffc_dap_avail'),
+    // NP
+    np_dtp: g('np_dtp'), np_disc: g('np_disc'), np_tr: g('np_tr'), np_avail: g('np_avail'),
+    // Urea
+    urea_cc_dtp: g('urea_cc_dtp'), urea_cc_disc: g('urea_cc_disc'), urea_cc_tr: g('urea_cc_tr'), urea_cc_avail: g('urea_cc_avail'),
+    urea_oc_dtp: g('urea_oc_dtp'), urea_oc_disc: g('urea_oc_disc'), urea_oc_tr: g('urea_oc_tr'), urea_oc_avail: g('urea_oc_avail'),
+    urea_g_dtp: g('urea_g_dtp'), urea_g_disc: g('urea_g_disc'), urea_g_tr: g('urea_g_tr'), urea_g_avail: g('urea_g_avail'),
+    eng_urea_dtp: g('eng_urea_dtp'), eng_urea_disc: g('eng_urea_disc'), eng_urea_tr: g('eng_urea_tr'), eng_urea_avail: g('eng_urea_avail'),
+    ss_urea_dtp: g('ss_urea_dtp'), ss_urea_disc: g('ss_urea_disc'), ss_urea_tr: g('ss_urea_tr'), ss_urea_avail: g('ss_urea_avail'),
+    // CAN
+    can_f_dtp: g('can_f_dtp'), can_f_disc: g('can_f_disc'), can_f_tr: g('can_f_tr'), can_f_avail: g('can_f_avail'),
+    can_c_dtp: g('can_c_dtp'), can_c_disc: g('can_c_disc'), can_c_tr: g('can_c_tr'), can_c_avail: g('can_c_avail'),
+    can_g_dtp: g('can_g_dtp'), can_g_disc: g('can_g_disc'), can_g_tr: g('can_g_tr'), can_g_avail: g('can_g_avail'),
+    // Allowances
+    all_wha: g('all_wha'), all_barick: g('all_barick'), all_psi: g('all_psi'),
+    all_direct: g('all_direct'), all_floor: g('all_floor'), all_dis: g('all_dis'),
+    all_cash: g('all_cash'), all_dcf: g('all_dcf'), all_bg: g('all_bg'),
+    all_wh: g('all_wh'), all_dma: g('all_dma'), all_other: g('all_other'),
+    // Intel
+    comp_scheme: g('compScheme'), sentiment: g('sentiment'),
+    season: g('season'), remarks: g('remarks')
+  };
+}
+
+/* ── Validate ── */
+function validate() {
+  const req = {
+    dsmName: 'DSM Name', region: 'Region', district: 'District',
+    collDate: 'Collection Date', dealerCount: 'Dealers Surveyed', market: 'Market / Tehsil'
+  };
+  for (const [id, lbl] of Object.entries(req)) {
+    const val = document.getElementById(id)?.value?.trim();
+    if (!val || val.startsWith('—')) return `Please fill in: ${lbl}`;
+  }
+  return null;
+}
+
+/* ── Submit ── */
+async function submitForm() {
+  const err = validate();
+  const errEl = document.getElementById('errorMsg');
+  if (err) {
+    errEl.textContent = err;
+    errEl.style.display = 'block';
+    document.getElementById('dsmName').scrollIntoView({behavior:'smooth', block:'center'});
+    return;
+  }
+  errEl.style.display = 'none';
+
+  const data = collectData();
+  document.getElementById('sendingOverlay').style.display = 'flex';
+  document.getElementById('submitBtn').disabled = true;
+
+  if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes('YOUR_APPS')) {
+    // Demo mode — no backend yet
+    await new Promise(r => setTimeout(r, 1800));
+    showSuccess(data);
+    return;
+  }
+
+  try {
+    await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(data)
+    });
+    showSuccess(data);
+  } catch(e) {
+    document.getElementById('sendingOverlay').style.display = 'none';
+    document.getElementById('submitBtn').disabled = false;
+    errEl.textContent = 'Submission failed. Please check your internet connection and try again.';
+    errEl.style.display = 'block';
+  }
+}
+
+function showSuccess(data) {
+  document.getElementById('sendingOverlay').style.display = 'none';
+  document.querySelectorAll('.card, .submit-area').forEach(el => el.style.display = 'none');
+  const sc = document.getElementById('successScreen');
+  sc.style.display = 'block';
+  document.getElementById('successMeta').innerHTML =
+    `<strong>DSM:</strong> ${data.dsm_name}<br>
+     <strong>District:</strong> ${data.district}, ${data.region}<br>
+     <strong>Date:</strong> ${data.coll_date}<br>
+     <strong>Market:</strong> ${data.market}<br>
+     <strong>Report ID:</strong> ${Date.now().toString(36).toUpperCase()}`;
+  sc.scrollIntoView({behavior:'smooth'});
+}
+
+function resetForm() {
+  document.querySelectorAll('.card, .submit-area').forEach(el => el.style.display = 'block');
+  document.getElementById('successScreen').style.display = 'none';
+  document.getElementById('submitBtn').disabled = false;
+  document.querySelector('form') && document.querySelector('form').reset();
+  document.querySelectorAll('input,select,textarea').forEach(el => {
+    if (el.type !== 'date') el.value = el.tagName==='SELECT' ? el.options[0]?.value : '';
+  });
+  document.getElementById('collDate').valueAsDate = new Date();
+  updateDistricts();
+  updateProgress();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
